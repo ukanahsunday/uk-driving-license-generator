@@ -186,11 +186,13 @@ if (form && output) {
 if (copyButton && output && copyMessage) {
   copyButton.addEventListener("click", async function () {
     const generatedResult = output.textContent;
-
-    if (!generatedResult.startsWith("TEST-")) {
-      copyMessage.textContent = "Generate a test identifier first.";
-      return;
-    }
+if (
+  !generatedResult ||
+  generatedResult === "Your synthetic identifier will appear here."
+  ) {
+    copyMessage.textContent = "Generate a test identifier first.";
+    return;
+  }
 
     try {
       await navigator.clipboard.writeText(generatedResult);
